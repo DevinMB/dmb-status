@@ -1,4 +1,4 @@
-FROM node:26.13.0-alpine AS build
+FROM node:26.13.1-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -6,7 +6,7 @@ COPY . .
 RUN npm run build
 
 # 1.30.6 fixes three HIGH nginx CVEs in 1.30.5; taken before the usual two-week wait.
-FROM nginx:1.31.7-alpine
+FROM nginx:1.31.8-alpine
 # Alpine security fixes land between base image releases; CI's Trivy gate
 # fails on fixable HIGH and CRITICAL findings.
 RUN apk upgrade --no-cache
